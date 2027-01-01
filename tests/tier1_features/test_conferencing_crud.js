@@ -30,7 +30,7 @@ export async function run(ctx) {
   );
 
   // 2. Storage Key & Schema (Feature 33)
-  const STORAGE_KEY = 'ppp_conferencing_entries_v1';
+  const STORAGE_KEY = 'ppp_conferencing_entries_v2';
   assertTrue(
     confJs.includes(STORAGE_KEY),
     `conferencing.js must use localStorage key: ${STORAGE_KEY} (Feature 33)`

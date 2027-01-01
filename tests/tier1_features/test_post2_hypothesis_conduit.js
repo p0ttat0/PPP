@@ -21,10 +21,10 @@ export async function run(ctx) {
   );
 
   // 2. Primary Driving Question (CAND-05) & 3-stage refinement (Feature 27)
-  const questionString = "How does shifting a spinning wheel's mass toward its outer rim change how fast it precesses?";
+  const questionString = "How do reaction wheels harness rotational physics to stabilize an unstable system like a self-balancing cube?";
   assertTrue(
     indexHtml.includes(questionString) ||
-      indexHtml.includes("shifting a spinning wheel's mass"),
+      indexHtml.includes("reaction wheels harness rotational physics"),
     'Post 2 must contain verbatim Primary Driving Question (Feature 27)'
   );
 

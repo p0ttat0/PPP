@@ -10,33 +10,33 @@ const MINDMAP_NODES = [
     parentId: null,
     branch: 'core',
     tier: 'root',
-    tag: 'CENTRAL QUESTION',
-    title: 'Mass Distribution, Angular Momentum & Precession',
-    badge: 'L = I·ω  |  Ω_p = rMg / (Iω)',
+    tag: 'DRIVING QUESTION',
+    title: 'Reaction Wheel Physics & Broad Rotational Dynamics',
+    badge: 'L = I·ω  |  τ_cube = −I·α',
     x: 820,
     y: 440,
     expanded: true,
     notes: [
-      'Guiding idea: Moving the exact same mass farther from a spinning axle increases moment of inertia (I) without changing total weight.',
-      'At constant spin speed (ω), a larger I directly increases angular momentum (L = I·ω).',
-      'Drives two measurable effects: stronger momentum transfer in a self-balancing cube reaction wheel, and slower, steadier precession in a suspended spinning wheel.'
+      'Driving Question: "How do reaction wheels harness rotational physics to stabilize an unstable system like a self-balancing cube?"',
+      'Core hook: A self-balancing cube stands upright on a corner or edge with zero external anchors by accelerating and braking internal rim-weighted flywheels.',
+      'Broad scope: Connects moment of inertia (I), angular momentum (L), torque (τ = dL/dt), and rotational kinetic energy (K_rot) to spacecraft, flywheel energy storage, asteroid rovers, and CMGs.'
     ]
   },
 
-  // BRANCH 1: CORE PHYSICS & BASIC EQUATIONS (Top-Left)
+  // BRANCH 1: CORE ROTATIONAL PHYSICS (Top-Left)
   {
     id: 'b-physics',
     parentId: 'root',
     branch: 'physics',
     tier: 'branch',
     tag: 'BRANCH 01',
-    title: 'Core Physics & Basic Equations',
+    title: 'Core Rotational Physics & Equations',
     badge: 'I · ω · L · τ · K_rot',
     x: 420,
     y: 170,
     notes: [
-      'Rotational analogues of linear mass, velocity, momentum, force, and kinetic energy.',
-      'Mass distribution (r²) is the core variable governing both reaction torque and gyroscopic stability.'
+      'Rotational twins of linear mass, velocity, momentum, force, impulse, and kinetic energy.',
+      'Mass distribution (r²) is the design lever that governs stored angular momentum, energy density, and torque response.'
     ]
   },
   {
@@ -44,15 +44,15 @@ const MINDMAP_NODES = [
     parentId: 'b-physics',
     branch: 'physics',
     tier: 'leaf',
-    tag: 'KEY VARIABLE',
+    tag: 'MASS DISTRIBUTION',
     title: 'Moment of Inertia (I)',
     badge: 'I = Σ m·r²',
     x: 70,
     y: 35,
     notes: [
-      'Rotational version of mass: measures how hard it is to start, stop, or change spin (solid disk: ½mr²; hollow ring: mr²).',
-      'Why r² dominates: mass at 2× radius travels 2× faster AND has 2× the lever arm, resisting spin changes 4× as strongly.',
-      'Bolting identical screws/washers into inner, middle, or outer rings on a 3D-printed flywheel dramatically changes I at constant total mass.'
+      'Rotational version of mass: measures resistance to starting, stopping, or changing spin (solid disk: ½mr²; hollow ring: mr²).',
+      'Why r² dominates: mass at 2× radius moves 2× faster AND sits at 2× the lever arm, resisting spin changes 4× as strongly.',
+      'Engineering payoff: rim-weighting a 3D-printed reaction wheel boosts I without adding heavy bulk to the cube frame.'
     ]
   },
   {
@@ -66,9 +66,9 @@ const MINDMAP_NODES = [
     x: 70,
     y: 170,
     notes: [
-      'ω (rad/s) points along the spin axle via the right-hand rule; α = dω/dt measures how fast spin rate changes.',
-      'L = I·ω measures "rotational stubbornness": pushing mass outward increases I and L at fixed ω.',
-      'Because L is a vector, it changes whenever its size (spin speed) OR direction (axle tilt) changes.'
+      'ω (rad/s) points along the spin axle via the right-hand rule; α = dω/dt measures how rapidly spin speed changes.',
+      'L = I·ω measures "rotational stubbornness" (Britannica Editors, n.d.): higher I stores more L at identical RPM.',
+      'Because L is a vector, it changes whenever its magnitude (reaction wheel speed) OR direction (gyroscopic tilt) changes.'
     ]
   },
   {
@@ -76,15 +76,15 @@ const MINDMAP_NODES = [
     parentId: 'b-physics',
     branch: 'physics',
     tier: 'leaf',
-    tag: 'ENERGY & FORCE',
-    title: 'Torque (τ) & Kinetic Energy (K_rot)',
+    tag: 'IMPULSE & ENERGY',
+    title: 'Torque (τ), Impulse (J) & Energy (K_rot)',
     badge: 'τ = dL/dt  |  K = ½Iω²',
     x: 70,
     y: 305,
     notes: [
-      'τ = r × F = I·α = dL/dt; rotational kinetic energy K_rot = ½Iω² (doubling ω stores 4× energy).',
-      'Battery energy stored in a spinning flywheel can be dumped rapidly during a hard brake to flip the cube upright.',
-      'Torque along the spin axis changes wheel speed (reaction wheels); perpendicular torque tilts L (precession).'
+      'τ = r × F = I·α = dL/dt; angular impulse J = τ·Δt = ΔL delivers a rapid momentum kick during a hard brake (Moebs et al., 2016).',
+      'Rotational kinetic energy K_rot = ½Iω² (doubling ω quadruples stored energy); power P = τ·ω.',
+      'Torque along the spin axis changes wheel speed (reaction wheels); perpendicular torque redirects L (precession).'
     ]
   },
   {
@@ -92,163 +92,159 @@ const MINDMAP_NODES = [
     parentId: 'b-physics',
     branch: 'physics',
     tier: 'leaf',
-    tag: 'EQUILIBRIUM',
-    title: 'Conservation of L & Gravity Torque',
+    tag: 'CONSERVATION',
+    title: 'Conservation of L & Inverted Pendulum',
     badge: 'τ_g = m·g·l·sin(θ)',
     x: 420,
     y: 35,
     notes: [
-      'Without external torque, L_initial = L_final (figure skater pulls arms in → I drops, ω rises).',
+      'With zero net external torque (Στ_ext = 0), L_initial = L_final (Moebs et al., 2016; Britannica Editors, n.d.).',
       'Internal Newton\'s 3rd law: motor torque +τ on flywheel exerts −τ on cube frame (+L in wheel ↔ −L on cube).',
-      'Unstable inverted pendulum: at θ = 0, lever arm is 0; past a critical tilt angle, τ_g exceeds max motor reaction torque and the cube falls.'
+      'Unstable inverted pendulum: at θ = 0, lever arm is 0; past a critical tilt angle, τ_g exceeds max motor torque and the cube falls (Zaborniak et al., 2024).'
     ]
   },
 
-  // BRANCH 2: GYROSCOPIC PRECESSION (Top-Right)
+  // BRANCH 2: REACTION WHEEL PHYSICS (Top-Right)
   {
-    id: 'b-precession',
+    id: 'b-reaction',
     parentId: 'root',
-    branch: 'precession',
+    branch: 'reaction',
     tier: 'branch',
     tag: 'BRANCH 02',
-    title: 'How Gyroscopic Precession Works',
-    badge: '90° ORTHOGONAL SWEEP',
+    title: 'Reaction Wheel Physics (Core Mechanism)',
+    badge: 'FIXED-AXIS MOMENTUM EXCHANGE',
     x: 1220,
     y: 170,
     notes: [
-      'Tilting a fast-spinning wheel deflects its axle 90° sideways instead of tipping in the push direction.',
-      'Increasing I via outer-rim weights slows Ω_p and makes the wheel feel more locked in space.'
+      'A reaction wheel sits on a fixed axle bolted to the cube frame—generating internal torque by accelerating or braking along one axis.',
+      'No external air, ground friction, or gimbal tilting is needed to exert corrective torque on the cube body.'
     ]
   },
   {
-    id: 'pr-why',
-    parentId: 'b-precession',
-    branch: 'precession',
+    id: 'rw-torque',
+    parentId: 'b-reaction',
+    branch: 'reaction',
     tier: 'leaf',
-    tag: 'MECHANISM',
-    title: 'Why It Swings 90° Sideways',
-    badge: 'VECTOR & INERTIA VIEWS',
+    tag: 'NEWTON 3RD LAW',
+    title: 'Acceleration (α) vs. Speed (ω)',
+    badge: 'τ_cube = −I·α',
     x: 1550,
     y: 60,
     notes: [
-      'Vector view (τ = dL/dt): Gravity on a tilted wheel creates a horizontal torque τ; adding sideways dL rotates L horizontally (Moebs et al., 2016).',
-      'Particle / inertia view: Pushing down on the top of a fast rim gives it downward velocity that carries 90° around before displacing downward (HowStuffWorks, n.d.).',
-      'Observed effect: The axle sweeps sideways perpendicular to both the spin axis and gravity (Britannica Editors, 2026).'
+      'BLDC stator coils push rotor magnets; flywheel inertia pushes back on the cube with τ_cube = −I·α (Gajamohan et al., 2013).',
+      'To catch a clockwise tip, accelerate the wheel clockwise so the counterclockwise reaction kick lifts the cube upright (Zaborniak et al., 2024).',
+      'Torque requires acceleration (α), not constant speed: 0 RPM can deliver peak torque, while steady 4,000 RPM (α = 0) gives zero torque.'
     ]
   },
   {
-    id: 'pr-formula',
-    parentId: 'b-precession',
-    branch: 'precession',
+    id: 'rw-saturation',
+    parentId: 'b-reaction',
+    branch: 'reaction',
     tier: 'leaf',
-    tag: 'EQUATION & WOBBLE',
-    title: 'Precession Rate (Ω_p) & Nutation',
-    badge: 'Ω_p = r·M·g / (I·ω)',
+    tag: 'MODES & LIMITS',
+    title: 'Continuous PID, Braking Jump & Saturation',
+    badge: 'RIM MASS DELAYS SATURATION',
     x: 1550,
     y: 220,
     notes: [
-      'Stronger gravity torque (r·M·g) speeds up precession; larger I in the denominator slows Ω_p (Moebs et al., 2016).',
-      'Holding M, r, and ω constant while shifting weights outward raises I and L, making precession noticeably slower and steadier.',
-      'Nutation: small up-and-down nodding wobble at release as gravitational energy trades into sideways kinetic energy, damped by friction (Britannica, 2026).'
+      'Continuous balance: PID/LQR smoothly varies α to cancel τ_g; hard-brake jump-up dumps stored L = I·ω in milliseconds to flip the cube upright (Gajamohan et al., 2013).',
+      'Wheel saturation: fighting a persistent lean accelerates the motor until max RPM (back-EMF limit); once α = 0, torque vanishes and the cube falls (Zaborniak et al., 2024).',
+      'Rim-weighted wheels raise I, giving a stronger braking kick AND smaller α = τ/I per N·m—delaying saturation.'
     ]
   },
 
-  // BRANCH 3: TWO MECHANISMS (Middle-Left)
+  // BRANCH 3: BROADER ROTATIONAL CONNECTIONS (Middle-Left)
   {
-    id: 'b-mechanisms',
+    id: 'b-broader',
     parentId: 'root',
-    branch: 'mechanisms',
+    branch: 'broader',
     tier: 'branch',
     tag: 'BRANCH 03',
-    title: 'Reaction Wheels vs. Precession (CMGs)',
-    badge: 'SIZE OF L vs. DIRECTION OF L',
+    title: 'Broader Connections in Rotational Physics',
+    badge: 'PRECESSION · FESS · NATURE',
     x: 420,
     y: 440,
     notes: [
-      'One rule (τ = dL/dt), two engineering mechanisms: change the magnitude of L (reaction wheels) or change the direction of L (CMGs).',
-      'Both benefit directly from concentrating mass near the outer rim to maximize I per unit weight.'
+      'The same vector law τ = dL/dt unifies reaction wheels, gyroscopic precession, flywheel energy storage, and everyday conservation of L.'
     ]
   },
   {
-    id: 'm-rw',
-    parentId: 'b-mechanisms',
-    branch: 'mechanisms',
+    id: 'br-precession',
+    parentId: 'b-broader',
+    branch: 'broader',
     tier: 'leaf',
-    tag: 'FIXED AXIS',
-    title: 'Reaction Wheels (Magnitude of L)',
-    badge: 'τ_cube = −I·α',
+    tag: 'DIRECTION OF L',
+    title: 'Gyroscopic Precession & CMGs',
+    badge: 'Ω_p = τ / (I·ω)',
     x: 70,
     y: 440,
     notes: [
-      'Fixed axle bolted to cube (like ETH Zurich\'s Cubli): coils push rotor magnets; rotor inertia pushes back with τ_cube = −I·α (Gajamohan et al., 2013).',
-      'To catch a clockwise fall, accelerate the wheel clockwise; torque requires acceleration (α), not constant RPM (0 RPM can give max torque).',
-      'Continuous balance vs. hard-brake impulse (dL/dt spike); main limit is wheel saturation at max RPM (Zaborniak et al., 2024).',
-      'Outer-rim mass gives a stronger braking kick AND smaller α = τ/I for the same torque, delaying saturation.'
+      'Perpendicular torque tilts the direction of L 90° sideways (precession) with damped nodding wobble (nutation) (Britannica Editors, 2026).',
+      'Control Moment Gyroscopes (CMGs) tilt a constant-speed flywheel in a gimbal for huge torque amplification; counter-rotating pairs cancel cross-axis twist (Romtrairat et al., 2019).',
+      'In a 3-axis cube, body rotation while wheels spin introduces secondary gyroscopic coupling alongside primary reaction torque (Gajamohan et al., 2013).'
     ]
   },
   {
-    id: 'm-cmg',
-    parentId: 'b-mechanisms',
-    branch: 'mechanisms',
+    id: 'br-flywheel',
+    parentId: 'b-broader',
+    branch: 'broader',
     tier: 'leaf',
-    tag: 'TILTING GIMBAL',
-    title: 'Control Moment Gyros & 3D Coupling',
-    badge: 'TORQUE AMPLIFICATION',
+    tag: 'ENERGY & NATURE',
+    title: 'Flywheel Storage & Everyday Conservation',
+    badge: 'K_rot = ½Iω²  |  I_i·ω_i = I_f·ω_f',
     x: 70,
     y: 590,
     notes: [
-      'CMGs tilt a constant-speed flywheel in a motorized gimbal to redirect L, producing huge torque from a small motor (Li et al., 2022; Romtrairat et al., 2019).',
-      'Rim-weighted rotors maximize L without extreme RPM; pairing two counter-rotating gyros cancels unwanted cross-axis twists.',
-      'In a 3-axis cube with orthogonal wheels, reaction torque handles primary balance while body rotation introduces secondary gyroscopic coupling (Gajamohan et al., 2013).'
+      'Flywheel Energy Storage Systems (FESS) use carbon-fiber rim rotors in vacuum on magnetic bearings to store clean grid energy at high ω (Xu et al., 2023).',
+      'Everyday conservation of L: figure skaters & divers tuck to lower I and spin faster (K_rot rises via internal work); pulsars spin rapidly as stars collapse (Moebs et al., 2016).'
     ]
   },
 
-  // BRANCH 4: TWO-IN-ONE EXPERIMENT & DEMO (Bottom-Left)
+  // BRANCH 4: SELF-BALANCING CUBE DEMO (Bottom-Left)
   {
-    id: 'b-experiments',
+    id: 'b-demo',
     parentId: 'root',
-    branch: 'experiments',
+    branch: 'demo',
     tier: 'branch',
     tag: 'BRANCH 04',
-    title: 'Two-in-One Experiment & ESP32 Demo',
-    badge: 'ISOLATING I = Σ m·r²',
+    title: 'Self-Balancing Cube Demo & Hook',
+    badge: 'ESP32 · SIMPLEFOC · BLDC',
     x: 420,
     y: 720,
     notes: [
-      'Shared independent variable: concentric inner, middle, and outer rings on a 3D-printed flywheel move identical screws & washers outward.',
-      'Controlled variables: total mass, fixed target RPM (verified by magnetic encoder), and test geometry.'
+      'Physical demonstration translating abstract rotational equations into an inspectable 3D-printed electromechanical build.'
     ]
   },
   {
-    id: 'e-cube',
-    parentId: 'b-experiments',
-    branch: 'experiments',
+    id: 'd-hardware',
+    parentId: 'b-demo',
+    branch: 'demo',
     tier: 'leaf',
-    tag: 'EXPERIMENT 01',
-    title: 'Cube Angular Momentum Transfer',
-    badge: 'HARD BRAKE & SATURATION',
+    tag: 'HARDWARE STACK',
+    title: 'Rim-Weighted Wheel & FOC Drivetrain',
+    badge: '220KV 2804 · MT6701 · ICM-20948',
     x: 70,
     y: 735,
     notes: [
-      'Procedure: Rest cube on a flat face, spin flywheel to fixed RPM, then command an immediate hard brake (or balance against an offset weight).',
-      'Measured: Peak kick-up tilt angle via IMU, or seconds of balance before wheel saturation.',
-      'Expected: Outer weights raise I and L = I·ω at identical RPM → larger kick-up angle and longer endurance.'
+      'Onshape 3D-printed cube & flywheel placing M3 stainless steel mass near the outer rim (r = 68mm vs 36mm, +93.1% inertia surge).',
+      '220KV 2804 low-cogging BLDC motor + SimpleFOCmini delivers smooth bidirectional reaction torque τ_cube = −I·α.',
+      'MT6701 14-bit magnetic encoder tracks rotor ω and saturation; ICM-20948 9-axis IMU feeds tilt θ and dθ/dt to the ESP32 at ~1 kHz.'
     ]
   },
   {
-    id: 'e-rig',
-    parentId: 'b-experiments',
-    branch: 'experiments',
+    id: 'd-telemetry',
+    parentId: 'b-demo',
+    branch: 'demo',
     tier: 'leaf',
-    tag: 'EXPERIMENT 02 + DEMO',
-    title: 'Suspended Precession Rig & Telemetry',
-    badge: 'Ω_p = 2π / T  |  ESP32',
+    tag: 'LIVE WALKTHROUGH',
+    title: 'Live Balance, Tap Recovery & Telemetry',
+    badge: 'θ(t) & ω(t) SERIAL PLOTS',
     x: 420,
     y: 865,
     notes: [
-      'Procedure: Mount the same adjustable flywheel on a suspended horizontal rod, spin to fixed RPM, release, and time a full sweep (Ω_p = 2π/T).',
-      'Expected: Larger I at constant M·g·r and ω slows precession and steadies the spinning wheel.',
-      'Live ESP32 telemetry graphs: Tilt Angle vs. Time (kick-up & tap disturbance rejection) and Wheel RPM vs. Time (start RPM parity & saturation) (Zaborniak et al., 2024).'
+      'Tap disturbance demo: nudging the cube shows instant motor acceleration in the fall direction, opposing reaction kick, and recovery to θ = 0.',
+      'Saturation demo: holding a slight off-center bias forces steady RPM ramp until max speed—making α = 0 torque collapse visible.',
+      'Real-time ESP32 plots of Tilt Angle θ(t) and Wheel RPM ω(t) visually pair body lean with acceleration spikes (Zaborniak et al., 2024).'
     ]
   },
 
@@ -260,11 +256,11 @@ const MINDMAP_NODES = [
     tier: 'branch',
     tag: 'BRANCH 05',
     title: 'Real-World Applications & Impact',
-    badge: 'SPACE · MARINE · HEALTH · ROBOTS',
+    badge: 'SPACE · CLEAN GRID · ROVERS · HEALTH',
     x: 1220,
     y: 440,
     notes: [
-      'Rotational momentum exchange and rim-weighted inertia solve fuel, safety, and stability challenges across aerospace, maritime, and healthcare.'
+      'Rotational momentum exchange and rim-weighted inertia solve fuel, grid-sustainability, exploration, and safety challenges worldwide.'
     ]
   },
   {
@@ -278,40 +274,39 @@ const MINDMAP_NODES = [
     x: 1550,
     y: 380,
     notes: [
-      'No air to push off and thruster fuel limits mission life; Hubble & JWST use solar-powered, rim-weighted reaction wheels to point fuel-free (NASA, n.d.; 2024).',
-      'Hubble holds a laser steady on a human hair 1 mile away using 19,200 RPM gyros + 4 reaction wheel assemblies.',
+      'In space there is no air to push off and thruster propellant limits mission life; Hubble & JWST use solar-powered, rim-weighted reaction wheels to point fuel-free (NASA, n.d.; 2024).',
+      'Hubble holds a laser steady on a human hair 1 mile away using 4 reaction wheel assemblies + 19,200 RPM gyros (NASA, n.d.).',
       'Earth-observing satellites track wildfires, storms, and climate change cleanly for years.'
     ]
   },
   {
-    id: 'a-marine',
+    id: 'a-fess',
     parentId: 'b-apps',
     branch: 'apps',
     tier: 'leaf',
-    tag: 'MARITIME',
-    title: 'Marine Gyrostabilizers on Ships',
-    badge: 'ZERO-SPEED ANTI-ROLL',
+    tag: 'CLEAN ENERGY',
+    title: 'Grid Flywheel Energy Storage (FESS)',
+    badge: 'RENEWABLE SMOOTHING',
     x: 1550,
     y: 525,
     notes: [
-      'Heavy ocean roll endangers crews and risks cargo/fuel spills; underwater fins fail at low speed or anchor (Li et al., 2022).',
-      'Hull-mounted flywheels actively control precession to produce anti-roll torque even at zero forward speed on rescue vessels, tugs, and workboats.'
+      'Wind and solar fluctuate second-by-second; chemical batteries degrade quickly under high-frequency grid stabilization.',
+      'Flywheel banks spin composite rotors on magnetic bearings to absorb and release K_rot = ½Iω² in milliseconds with multi-decade cycle life (Xu et al., 2023).'
     ]
   },
   {
-    id: 'a-wearable',
+    id: 'a-rovers',
     parentId: 'b-apps',
     branch: 'apps',
     tier: 'leaf',
-    tag: 'BIOMECHANICS & ROBOTICS',
-    title: 'Fall-Prevention Backpacks & Robots',
-    badge: 'SCISSORED-PAIR CMGs',
+    tag: 'ROBOTICS & HEALTH',
+    title: 'Hedgehog Rovers & Fall-Assist Packs',
+    badge: 'JPL HEDGEHOG · SCISSORED CMGs',
     x: 1550,
     y: 670,
     notes: [
-      'Wearable elder-care backpacks use counter-rotating "scissored-pair" CMGs to cancel sideways twist and double uprighting torque without locking joints (Romtrairat et al., 2019).',
-      'Maximizing flywheel I via rim mass keeps backpacks lightweight and wearable.',
-      'Double-gyro unicycle robots and self-balancing motorcycles stay upright at a standstill in narrow rescue spaces (Zhang et al., 2023).'
+      'NASA JPL / Stanford Hedgehog cube rover uses 3 internal reaction wheels to hop and tumble across low-gravity asteroids with no "wrong side up" (Hockman et al., 2017).',
+      'Wearable elder-care backpacks use scissored-pair counter-rotating CMGs to catch stumbles without locking joints, relying on rim-weighted I to stay lightweight (Romtrairat et al., 2019).'
     ]
   },
 
@@ -323,44 +318,43 @@ const MINDMAP_NODES = [
     tier: 'branch',
     tag: 'BRANCH 06',
     title: 'Research References (10 Sources)',
-    badge: 'APA BIBLIOGRAPHY',
+    badge: '5 MAINSTREAM // 5 ACADEMIC',
     x: 1220,
     y: 720,
     notes: [
-      'Peer-reviewed engineering papers, NASA observatory documentation, and university physics references supporting the project.'
+      'Balanced 50/50 bibliography pairing 5 mainstream/NASA/OpenStax references with 5 peer-reviewed academic engineering papers.'
     ]
   },
   {
-    id: 'r-physics',
+    id: 'r-mainstream',
     parentId: 'b-refs',
     branch: 'refs',
     tier: 'leaf',
-    tag: 'PHYSICS SOURCES',
-    title: 'Precession & Rotational Mechanics',
-    badge: '3 SOURCES',
+    tag: 'MAINSTREAM & NASA',
+    title: 'Physics & Observatory Sources (5)',
+    badge: 'BRITANNICA · OPENSTAX · NASA',
     x: 840,
     y: 865,
     notes: [
-      'Britannica Editors (2026, Oct 23). Precession. Encyclopaedia Britannica.',
-      'Moebs, W., Ling, S. J., & Sanny, J. (2016). 11.4 Precession of a gyroscope. OpenStax University Physics Vol. 1.',
-      'HowStuffWorks (n.d.). How the gyroscope works.'
+      'Britannica Editors (n.d.). Angular momentum; Britannica Editors (2026). Precession.',
+      'Moebs, W., Ling, S. J., & Sanny, J. (2016). 11.3 Conservation of angular momentum. OpenStax University Physics Vol. 1.',
+      'NASA (n.d.). Pointing control — Hubble Space Telescope; NASA (2024). Webb FAQs.'
     ]
   },
   {
-    id: 'r-engineering',
+    id: 'r-academic',
     parentId: 'b-refs',
     branch: 'refs',
     tier: 'leaf',
-    tag: 'ENGINEERING SOURCES',
-    title: 'Cubli, NASA, Marine & CMG Papers',
-    badge: '7 SOURCES',
+    tag: 'PEER-REVIEWED',
+    title: 'Academic Engineering Papers (5)',
+    badge: 'CUBLI · FESS · HEDGEHOG · CMG',
     x: 1220,
     y: 865,
     notes: [
-      'Gajamohan et al. (2013). The Cubli: A reaction wheel based 3D inverted pendulum. ECC 2013.',
-      'Zaborniak, Patan, & Witczak (2024). Wheel-based inverted pendulum. Electronics, 13(3), 514.',
-      'NASA (n.d.; 2024). Hubble Pointing Control & Webb FAQs.',
-      'Li et al. (2022) Marine gyrostabilizer (JMSE); Romtrairat et al. (2019) Wearable CMGs (J. Biomech.); Zhang et al. (2023) Double gyros unicycle robot (Sensors).'
+      'Gajamohan et al. (2013). The Cubli: A reaction wheel based 3D inverted pendulum (ECC 2013).',
+      'Zaborniak, Patan, & Witczak (2024). Wheel-based inverted pendulum (Electronics, 13(3), 514).',
+      'Xu et al. (2023). Flywheel energy storage systems review (Energies); Hockman et al. (2017). Internally-actuated rovers (J. Field Robotics); Romtrairat et al. (2019). Wearable CMGs (J. Biomech.).'
     ]
   }
 ];
@@ -368,9 +362,9 @@ const MINDMAP_NODES = [
 const BRANCH_COLORS = {
   core: '#d4a853',
   physics: '#00f0d0',
-  precession: '#ff9f1c',
-  mechanisms: '#2ee57d',
-  experiments: '#38bdf8',
+  reaction: '#ff9f1c',
+  broader: '#2ee57d',
+  demo: '#38bdf8',
   apps: '#a78bfa',
   refs: '#f59e0b'
 };

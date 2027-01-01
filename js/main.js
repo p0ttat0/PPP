@@ -1,17 +1,15 @@
 /* ==========================================================================
-   MAIN APPLICATION ENTRY POINT // PHYSICS PASSION PROJECT (GP-2804)
-   Coordinates navigation, interactive CRT rotor simulation, Mermaid.js v10
-   Gantt rendering, and Teacher Conferencing checkpoint persistence.
+   MAIN APPLICATION ENTRY POINT // PHYSICS PASSION PROJECT (RW-2804)
+   Coordinates navigation, Mermaid.js v10 Gantt rendering, interactive
+   Research Mindmap, and Teacher Conferencing checkpoint persistence.
    ========================================================================== */
 
 import { initNavigation } from './navigation.js';
 import { ensureGanttRendered } from './gantt.js';
 import { ensureMindmapVisible } from './mindmap.js';
-import { initOscilloscope } from './oscilloscope.js';
 import { initConferencing } from './conferencing.js';
 
 function bootstrap() {
-  initOscilloscope();
   initConferencing();
   initNavigation({
     onEnterPost3: () => ensureGanttRendered(),

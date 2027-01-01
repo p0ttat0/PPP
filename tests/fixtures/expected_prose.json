@@ -31,8 +31,8 @@
   "post2": {
     "primary_candidate": {
       "ref": "CAND-05",
-      "topic": "Gyroscopic Precession & Reaction Wheel Dynamics",
-      "question": "How does shifting a spinning wheel's mass toward its outer rim change how fast it precesses?"
+      "topic": "Reaction Wheel & Rotational Physics",
+      "question": "How do reaction wheels harness rotational physics to stabilize an unstable system like a self-balancing cube?"
     },
     "gemini_link": "https://share.gemini.google/1Isc2ZbPU9xN",
     "candidates_count": 6
@@ -49,7 +49,7 @@
       {
         "id": "sr2",
         "phase": "Secondary Research",
-        "title": "Secondary Research & Math Relations",
+        "title": "Secondary Research & Rotational Physics",
         "startDate": "2026-11-07",
         "endDate": "2026-11-16"
       },
@@ -70,14 +70,14 @@
       {
         "id": "pr3",
         "phase": "Primary Research",
-        "title": "Precession Experiments & Video",
+        "title": "Cube Demo Tuning & Video",
         "startDate": "2026-12-07",
         "endDate": "2026-12-19"
       },
       {
         "id": "del1",
         "phase": "Deliverables",
-        "title": "Data Analysis & Trifold Design",
+        "title": "Physics Breakdown & Trifold Design",
         "startDate": "2026-12-19",
         "endDate": "2027-01-05"
       }

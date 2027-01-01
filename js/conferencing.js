@@ -2,52 +2,52 @@
    CONFERENCING MODULE // ADD, REMOVE, INLINE EDIT & LOCALSTORAGE PERSISTENCE
    ========================================================================== */
 
-const STORAGE_KEY = 'ppp_conferencing_entries_v1';
+const STORAGE_KEY = 'ppp_conferencing_entries_v2';
 
 const DEFAULT_CONFERENCES = [
   {
     id: 'conf-1',
-    title: 'Checkpoint 1: Topic Brainstorming & Driving Questions',
+    title: 'Checkpoint 1: Topic Pivot & Driving Question Alignment',
     date: 'Oct 2026',
     phase: 'Secondary Research',
     status: 'Completed',
     feedback:
-      'Reviewed the 6 candidate questions in Post 2. Stepper motor back-EMF had confounding friction from internal detent cogging, and optical lens distortion leaned too heavily toward software review. The Gyroscopic Precession topic offers the clearest independent variable (radial mass position of machine screws/washers) and directly measurable dependent variable (precession angular velocity).',
+      'Reviewed the 6 candidate topics in Post 2 and evaluated the driving question against the Focus, Motivation, Direction, and Depth guidelines. Shifted away from a narrow precession lab trial toward Reaction Wheel Physics and broader Rotational Dynamics, using the Self-Balancing Cube as the centerpiece physical demonstration and hook.',
     actions:
-      '• Finalize driving question: "How does shifting a spinning wheel\'s mass toward its outer rim change how fast it precesses?"\n• Begin literature review on moment of inertia and review ESP32 + SimpleFOCmini hardware specs.'
+      '• Lock driving question: "How do reaction wheels harness rotational physics to stabilize an unstable system like a self-balancing cube?"\n• Begin secondary research on moment of inertia (I), angular momentum exchange (L = Iω), reaction torque (τ = −Iα), and ESP32 + SimpleFOCmini specs.'
   },
   {
     id: 'conf-2',
-    title: 'Checkpoint 2: Research Plan, BOM & Gantt Schedule Review',
+    title: 'Checkpoint 2: Rotational Physics Research & Cube BOM Review',
     date: 'Nov 10, 2026',
     phase: 'Secondary Research',
     status: 'In Progress',
     feedback:
-      'Verify that reaction wheel mass stays constant across trials when moving machine screws and washers from inner mounting holes to the outer rim so total gravitational torque remains controlled while moment of inertia (I) changes.',
+      'Strong synthesis of reaction wheel mechanics, wheel saturation, and broader rotational physics connections (Hubble/JWST, flywheel energy storage, Hedgehog rovers, and CMGs). Ensure the 3D-printed reaction wheel concentrates stainless steel M3 mass near the outer rim to maximize I per gram.',
     actions:
-      '• Design symmetrical inner and outer screw mounting rings in Onshape CAD.\n• Confirm 220KV 2804 brushless motor and MT6701 magnetic encoder delivery dates.'
+      '• Finalize rim-weighted reaction wheel and cube frame CAD in Onshape.\n• Confirm 220KV 2804 brushless motor, SimpleFOCmini, ICM-20948 IMU, and MT6701 magnetic encoder delivery dates.'
   },
   {
     id: 'conf-3',
-    title: 'Checkpoint 3: Physical Build, PID Tuning & Experimental Trials',
+    title: 'Checkpoint 3: Cube Assembly, PID Tuning & Telemetry Check',
     date: 'Dec 4, 2026',
     phase: 'Primary Research',
     status: 'Scheduled',
     feedback:
-      'Upcoming conference to inspect 3D-printed frame rigidity, closed-loop RPM stability via MT6701 encoder telemetry, and video tracking setup for measuring precession period.',
+      'Upcoming conference to inspect 3D-printed cube rigidity, closed-loop SimpleFOC torque response, and live ESP32 serial telemetry showing tilt angle θ(t) and wheel RPM ω(t) during disturbance recovery.',
     actions:
-      '• Log motor angular velocity (ω) via serial telemetry during each precession trial.\n• Record multi-angle slow-motion video with reference protractors for accurate angular speed calculation.'
+      '• Tune PID balance gains so the cube cleanly catches gentle taps without premature wheel saturation.\n• Capture clear demonstration clips connecting live cube behavior to τ_cube = −Iα and conservation of angular momentum.'
   },
   {
     id: 'conf-4',
-    title: 'Checkpoint 4: Telemetry Analysis & Trifold Presentation Review',
+    title: 'Checkpoint 4: Physics Breakdown & Trifold Presentation Review',
     date: 'Dec 22, 2026',
     phase: 'Deliverables',
     status: 'Scheduled',
     feedback:
-      'Final review of experimental graphs comparing theoretical vs. measured precession rates and visual layout of the project trifold.',
+      'Final review of the trifold layout, presentation script, and how the live self-balancing cube demo hooks the audience into broader rotational physics and real-world engineering impact.',
     actions:
-      '• Plot Precession Speed (rad/s) vs. Calculated Moment of Inertia (kg·m²).\n• Finalize presentation script and trifold diagrams.'
+      '• Pair live ESP32 telemetry graphs with clear visual explanations of I, L, τ, and wheel saturation.\n• Rehearse presentation script integrating the cube demonstration.'
   }
 ];
 
@@ -162,7 +162,7 @@ export function initConferencing() {
             <div class="engraved-serial-plate" style="margin-bottom: 8px;">
               <div class="hex-screw"></div>
               <div class="plate-text-group">
-                <span class="plate-title">INSPECTION CHECKPOINT // MODEL GP-2804</span>
+                <span class="plate-title">INSPECTION CHECKPOINT // MODEL RW-2804</span>
                 <span class="plate-serial">CAL-REC-0${idx + 1} // PHASE: ${escapeHtml(entry.phase).toUpperCase()} // STATUS: ${escapeHtml(entry.status).toUpperCase()}</span>
               </div>
               <div class="hex-screw"></div>

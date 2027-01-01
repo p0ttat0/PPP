@@ -2,10 +2,10 @@
    NAVIGATION MODULE // SPA VIEW ROUTING & BANK SELECTOR STATE
    ========================================================================== */
 
-const VALID_VIEWS = new Set(['home', 'post1', 'post2', 'post3', 'post4', 'conferencing']);
+const VALID_VIEWS = new Set(['post1', 'post2', 'post3', 'post4', 'conferencing']);
 
 /**
- * Initializes top console bank switches, brand home trigger, and home bank cards.
+ * Initializes top console bank switches and brand trigger.
  * @param {Object} callbacks - Map of view lifecycle hooks (e.g. onEnterPost3)
  */
 export function initNavigation(callbacks = {}) {
@@ -13,12 +13,12 @@ export function initNavigation(callbacks = {}) {
   const pageViews = document.querySelectorAll('.page-view');
   const brandHeader = document.querySelector('.rack-brand');
   const bankCards = document.querySelectorAll('.bank-card[data-nav]');
-  let currentView = 'home';
+  let currentView = 'post1';
   let currentNavSeq = 0;
 
   async function switchPage(targetKey, updateHash = true) {
     if (!VALID_VIEWS.has(targetKey)) {
-      targetKey = 'home';
+      targetKey = 'post1';
     }
 
     const previousKey = currentView;
@@ -69,11 +69,11 @@ export function initNavigation(callbacks = {}) {
   });
 
   if (brandHeader) {
-    brandHeader.addEventListener('click', () => switchPage('home'));
+    brandHeader.addEventListener('click', () => switchPage('post1'));
     brandHeader.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        switchPage('home');
+        switchPage('post1');
       }
     });
   }
@@ -91,7 +91,7 @@ export function initNavigation(callbacks = {}) {
 
   // Initial route resolution
   const initialHash = window.location.hash.replace('#', '');
-  switchPage(VALID_VIEWS.has(initialHash) ? initialHash : 'home', false);
+  switchPage(VALID_VIEWS.has(initialHash) ? initialHash : 'post1', false);
 
   return { switchPage };
 }
