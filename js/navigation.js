@@ -2,7 +2,7 @@
    NAVIGATION MODULE // SPA VIEW ROUTING & BANK SELECTOR STATE
    ========================================================================== */
 
-const VALID_VIEWS = new Set(['post1', 'post2', 'post3', 'post4', 'conferencing']);
+const VALID_VIEWS = new Set(['post1', 'post2', 'post3', 'post4', 'post5', 'conferencing']);
 
 /**
  * Initializes top console bank switches and brand trigger.

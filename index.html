@@ -128,6 +128,12 @@
           </button>
         </li>
         <li role="presentation">
+          <button type="button" class="bank-btn" role="tab" aria-selected="false" data-target="post5">
+            <span class="btn-led" aria-hidden="true"></span>
+            <span>Post 5</span>
+          </button>
+        </li>
+        <li role="presentation">
           <button type="button" class="bank-btn tab-conf" role="tab" aria-selected="false" data-target="conferencing">
             <span class="btn-led" aria-hidden="true"></span>
             <span>Conferencing</span>
@@ -1019,7 +1025,7 @@
                       <span class="ms-title">Cube Demo Tuning &amp; Video</span>
                       <span class="ms-dates">Dec 7, 2026 &ndash; Dec 18, 2026</span>
                     </td>
-                    <td class="ms-desc">Refine active balancing, disturbance recovery, and jump-up behavior on the self-balancing cube. Capture demonstration videos and ESP32 tilt/RPM telemetry illustrating rotational physics principles in action.</td>
+                    <td class="ms-desc">Refine active balancing and disturbance recovery on the self-balancing cube. Capture demonstration videos and ESP32 tilt/RPM telemetry illustrating rotational physics principles in action.</td>
                   </tr>
                   <tr class="ms-row" data-task-id="del1" data-phase-group="del">
                     <td>
@@ -1183,6 +1189,194 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5: POST 5 // BUILD PROGRESS & SHOW AND TELL
+         ====================================================================== -->
+    <section id="view-post5" class="page-view" role="tabpanel" hidden>
+      <div class="view-container wide-1440p">
+        <!-- Molded Art Deco Header Banner -->
+        <header class="vfd-window vfd-banner-bar ziggurat-bracket-frame">
+          <svg class="zig-bracket zig-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M0 0 H24 V4 H16 V10 H8 V18 H4 V24 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M24 0 H0 V4 H8 V10 H16 V18 H20 V24 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M0 24 H24 V20 H16 V14 H8 V6 H4 V0 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M24 24 H0 V20 H8 V14 H16 V6 H20 V0 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+
+          <div class="vfd-banner-left">
+            <div class="banner-tag-row">
+              <span class="vfd-sub-tag">BANK 05 // SHOW AND TELL &amp; BUILD LOG</span>
+              <span class="engraved-spec-badge">15.2 CM &rarr; 12.5 CM CUBE BUILD</span>
+            </div>
+            <h1>POST 5 // BUILD PROGRESS</h1>
+            <p>Putting the self-balancing cube together, fixing hardware hiccups along the way, and getting it balancing</p>
+          </div>
+          <div class="annunciator-grid">
+            <span class="annunciator-lamp lit-cyan">SIZE: 12.5 CM</span>
+            <span class="annunciator-lamp lit-amber">3x WHEELS</span>
+            <span class="annunciator-lamp lit-emerald">STATUS: BALANCING</span>
+          </div>
+        </header>
+
+        <!-- Build Story & Fixes Paragraph Card -->
+        <article class="chassis-module post5-story-card ziggurat-bracket-frame">
+          <svg class="zig-bracket zig-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M0 0 H24 V4 H16 V10 H8 V18 H4 V24 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M24 0 H0 V4 H8 V10 H16 V18 H20 V24 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M0 24 H24 V20 H16 V14 H8 V6 H4 V0 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+          <svg class="zig-bracket zig-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M24 24 H0 V20 H8 V14 H16 V6 H20 V0 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+          </svg>
+
+          <div class="module-header-strip">
+            <div class="module-header-left">
+              <span class="module-index-tag">BUILD NOTES</span>
+              <span class="module-title-text">Progress, Problems &amp; How I Fixed Them</span>
+            </div>
+            <div class="module-header-right">
+              <span>DEC 2026 // HANDS-ON HARDWARE</span>
+              <span class="vent-slits" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <div class="post5-story-body">
+            <div class="rule-double-brass with-diamond thin"></div>
+            <p class="post5-casual-copy">
+              So far the physical cube build has come together really well, and it is actually balancing on its own now (you set it up on its balance point and let it do its thing). It definitely wasn't completely smooth getting here though. First, I somehow blew one of my motor drivers early on, so I had to wait and get that replaced before I could keep going. After that, I wanted to make the whole cube lighter and smaller so it could recover from tips better while still keeping the reaction wheels about the same size. I had originally started with STLs from an open-source project and just tweaked them a bit to fit my parts, so to actually change the size properly I ended up redesigning the whole thing from scratch to be variable-driven in CAD. From there I ran a bunch of test prints until I landed on dimensions that felt sturdy enough while still leaving room for all the wires, shrinking it down from a 15.2 cm cube to a 12.5 cm cube. I also ran into some annoying loose wiring connections that I had to hunt down and fix with a multimeter. Aside from a bit of tuning to dial in the balance response, those were the main headaches, and now the hardware is solid and ready to show off.
+            </p>
+            <div class="post5-quick-chips">
+              <span class="post5-chip">Blown Driver &rarr; Replaced</span>
+              <span class="post5-chip amber">15.2 cm &rarr; 12.5 cm Variable-Driven CAD</span>
+              <span class="post5-chip">Loose Wires &rarr; Debugged w/ Multimeter</span>
+              <span class="post5-chip emerald">PID Tuned &amp; Balancing</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Show & Tell Media Grid -->
+        <div class="post5-media-grid">
+          <!-- Featured Video Card -->
+          <article class="chassis-module post5-media-card post5-video-card ziggurat-bracket-frame">
+            <svg class="zig-bracket zig-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 0 H24 V4 H16 V10 H8 V18 H4 V24 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 0 H0 V4 H8 V10 H16 V18 H20 V24 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 24 H24 V20 H16 V14 H8 V6 H4 V0 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 24 H0 V20 H8 V14 H16 V6 H20 V0 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+
+            <div class="module-header-strip">
+              <div class="module-header-left">
+                <span class="module-index-tag emerald">VIDEO // DEC 17</span>
+                <span class="module-title-text">Cube Demo &amp; Test Clip</span>
+              </div>
+              <div class="module-header-right">
+                <a href="https://drive.google.com/file/d/1Sq7A8YpwdMsbUcJUMe_fUgjycZ_BXoCn/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="post5-drive-link">Open on Drive &nearr;</a>
+              </div>
+            </div>
+
+            <div class="post5-media-body">
+              <div class="vfd-window post5-media-frame">
+                <video class="post5-video" controls preload="metadata" playsinline>
+                  <source src="./assets/post5/20261217_215954.mp4" type="video/mp4">
+                  Your browser doesn't support embedded MP4 playback. You can watch it via the Google Drive link above.
+                </video>
+              </div>
+              <p class="post5-caption">
+                Quick clip from Dec 17 testing the cube after rewiring and getting the electronics mounted.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 1: Frame & 3 Reaction Wheels Assembly -->
+          <article class="chassis-module post5-media-card ziggurat-bracket-frame">
+            <svg class="zig-bracket zig-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 0 H24 V4 H16 V10 H8 V18 H4 V24 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 0 H0 V4 H8 V10 H16 V18 H20 V24 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 24 H24 V20 H16 V14 H8 V6 H4 V0 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 24 H0 V20 H8 V14 H16 V6 H20 V0 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+
+            <div class="module-header-strip">
+              <div class="module-header-left">
+                <span class="module-index-tag">PHOTO 01 // DEC 8</span>
+                <span class="module-title-text">Frame &amp; Rim-Weighted Wheels</span>
+              </div>
+              <div class="module-header-right">
+                <span>3D PRINTS &amp; M3 WEIGHTS</span>
+              </div>
+            </div>
+
+            <div class="post5-media-body">
+              <div class="vfd-window post5-media-frame">
+                <img class="post5-photo" src="./assets/post5/20261208_164227.jpg" alt="3D-printed self-balancing cube frame with three rim-weighted reaction wheels and electronics plate on desk" loading="lazy">
+              </div>
+              <p class="post5-caption">
+                All three 3D-printed reaction wheels packed with M3 screws around the outer rims and mounted in the frame, with an extra test-print frame and the printer dashboard in the back.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 2: Electronics Plate & Wiring Bench -->
+          <article class="chassis-module post5-media-card ziggurat-bracket-frame">
+            <svg class="zig-bracket zig-tl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 0 H24 V4 H16 V10 H8 V18 H4 V24 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-tr" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 0 H0 V4 H8 V10 H16 V18 H20 V24 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-bl" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M0 24 H24 V20 H16 V14 H8 V6 H4 V0 H0 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+            <svg class="zig-bracket zig-br" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M24 24 H0 V20 H8 V14 H16 V6 H20 V0 H24 Z" fill="var(--brass-primary)" stroke="var(--brass-deep)" stroke-width="0.5"/>
+            </svg>
+
+            <div class="module-header-strip">
+              <div class="module-header-left">
+                <span class="module-index-tag amber">PHOTO 02 // DEC 17</span>
+                <span class="module-title-text">Wiring, ESP32 &amp; Motor Drivers</span>
+              </div>
+              <div class="module-header-right">
+                <span>SIMPLEFOCMINI + IMU</span>
+              </div>
+            </div>
+
+            <div class="post5-media-body">
+              <div class="vfd-window post5-media-frame">
+                <img class="post5-photo" src="./assets/post5/20261217_204113.jpg" alt="Overhead bench shot of ESP32 breakout board, triangular electronics plate with three SimpleFOCmini drivers and ICM-20948 IMU, and a single reaction wheel with magnetic encoder" loading="lazy">
+              </div>
+              <p class="post5-caption">
+                Bench wiring shot showing the ESP32 breakout board, the 3D-printed electronics plate with the three SimpleFOCmini drivers and IMU in the middle, plus a close-up of one wheel and its magnetic encoder on the left.
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
